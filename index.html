@@ -263,12 +263,12 @@
 .pack-list input:checked+span{text-decoration:line-through}
 .pack-list li:has(input:checked) label{background:color-mix(in srgb,var(--pg) 8%,#fff)!important}
 .pack-note{display:block;padding:3px 0 0 8px!important;font-size:11px;color:var(--muted)}
-:root{--serif:"Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;--ink:#33425c;--muted:#66718a;--mut:#66718a;--red:#cf2f46;--line:#ecdccb;--gold:#c9973f;--cream:#fffefb;--cocoa:#7a5a48;--c:#cf2f46;--cd:#8f2236;--sh:0 3px 10px rgba(120,80,60,.09)}
+:root{--serif:"Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;--ink:#33425c;--muted:#66718a;--mut:#66718a;--red:#cf2f46;--line:#f0dccd;--gold:#c9973f;--cream:#fffefb;--cocoa:#7a5a48;--c:#cf2f46;--cd:#8f2236;--sh:0 3px 10px rgba(120,80,60,.09)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:#f6e3dc}body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;color:var(--ink);min-height:100vh}body.noscroll{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}a{color:inherit}
 :focus-visible{outline:2.5px solid #3f7fc4;outline-offset:2px}
-.app{position:relative;max-width:440px;margin:0 auto;min-height:100vh;background:#fbf6ee url("images/art/bg.webp") 0 0/78px 72px;overflow:clip}
+.app{position:relative;max-width:440px;margin:0 auto;min-height:100vh;background:#fffcf7 url("images/art/s_ground.webp") 50% 0/100% auto;overflow:clip}
 .view{display:none}body[data-view=home] .home-view,body[data-view=day] .day-view,body[data-view=city] .city-view{display:block}
 /* 封面 */
 .cover{position:relative;line-height:0;container-type:inline-size}.cover img{width:100%;display:block}
@@ -314,6 +314,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .dcard.is-pre,.dgrp.is-pre{opacity:0;transform:translateY(14px)}.is-pre.is-in{opacity:1!important;transform:none!important;transition:opacity .6s ease var(--d),transform .6s ease var(--d)}
 .whole{display:block;width:100%;text-align:center;padding:20px 14px 0}.whole img{width:172px}.whole b{display:block;font:700 16px var(--serif);letter-spacing:2px;margin-top:4px}.whole small{display:block;font-size:12.5px;line-height:1.6;color:var(--mut);margin-top:3px}.foot{width:100%;display:block;margin-top:2px}
 .dcard:active,.hq:active{transform:scale(.985)}
+/* 暖色雪地：夕陽下的雪坡底圖（在 .app）＋部分卡片積雪＋標題旁的雪樹 */
+.home-view .sec{background:url("images/art/s_trees.webp") 50% 0/100% auto no-repeat;padding-top:30px;margin-top:20px;min-height:86px}
+.dmeta{background:url("images/art/s_trees2.webp") 50% 100%/100% auto no-repeat}
+.hq,.hfl,.hotel,.culture-card{position:relative}
+.dcard::after,.hq::before,.hfl::before,.main .tc::before,.hotel::before,.culture-card::before{content:"";position:absolute;pointer-events:none;top:-10px;left:10px;width:92px;height:18px;background:url("images/art/s_cap1.webp") 0 0/100% 100% no-repeat;z-index:2}
+.dcard:nth-of-type(3n+1)::after,.hfl::before,.main .tc::before{left:auto;right:18px;width:130px;background-image:url("images/art/s_cap3.webp")}.hfl::before{right:22px}.main .tc::before{right:14px}
+.dcard:nth-of-type(3n+2)::after,.hq:nth-child(odd)::before{width:64px;background-image:url("images/art/s_cap2.webp")}.dcard:nth-of-type(3n+2)::after{left:14px}.dcard:nth-of-type(4n+3)::after{display:none}
+.hq:nth-child(1)::before{left:6px}.hq:nth-child(2)::before{left:auto;right:4px}.hq:nth-child(3)::before{left:22px;transform:scaleX(-1)}
+.it:nth-of-type(2n).main .tc::before{right:auto;left:10px;width:92px;background-image:url("images/art/s_cap1.webp")}.is-opt .tc::before{display:none!important}.hotel::before{left:34px}.culture-card::before{left:auto;right:24px}
 /* 每日頁：導覽列＝粉紅紙＋一條纜線，每天的雪花掛在上面，選中那天是紙纜車 */
 .dn-t:focus-visible{outline-color:#fff}
 .dnav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:#f8d9d4 url("images/art/nav.webp") 0 0/60px 30px;box-shadow:0 5px 12px rgba(120,70,60,.16)}
@@ -336,22 +345,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .pc__stamp{position:absolute;right:18px;top:18px;width:54px;padding:6px 0 7px;text-align:center;background:radial-gradient(circle at 3px 3px,transparent 2.1px,var(--cream) 2.3px) -3px -3px/6px 6px;background:var(--cream);border-radius:3px;box-shadow:0 2px 6px rgba(100,60,60,.25);outline:1.4px dashed color-mix(in srgb,var(--c) 55%,#fff);outline-offset:-4px;transform:rotate(3deg)}
 .pc__stamp small{display:block;font:700 9.5px sans-serif;color:var(--mut)}.pc__stamp b{display:block;font:600 26px/1 CormIt,serif;color:var(--c)}
 .pc__cap{text-align:center;font:700 11px var(--serif);letter-spacing:1px;padding:7px 4px 9px;color:var(--mut)}
-.dmeta{text-align:center;padding:16px 18px 2px}.phase{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--c);padding:3px 13px;border-radius:6px}
+.dmeta{text-align:center;padding:16px 18px 8px}.phase{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--c);padding:3px 13px;border-radius:6px}
 .dmeta h2{display:flex;align-items:center;justify-content:center;gap:10px;font:700 23px/1.3 var(--serif);letter-spacing:1.5px;margin:9px 0 2px;text-wrap:balance}.dmeta h2 img{width:20px;height:20px;flex:none}.dmeta .sub{font-size:13px;color:var(--mut)}
 .btnrow{display:flex;gap:8px;justify-content:center;margin-top:11px}.hbtn{display:inline-flex;align-items:center;gap:6px;font:700 13px/19px var(--serif);background:var(--cream);border:1px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:20px;padding:6px 16px 6px 13px;text-decoration:none;box-shadow:var(--sh)}.hbtn img{width:14px}
-.tabs{display:flex;gap:4px;margin:16px 14px 0;padding:4px;border-radius:24px;background:var(--cream);box-shadow:0 0 0 1px var(--line),var(--sh)}.tabs button{position:relative;flex:1;text-align:center;font:700 14px/20px var(--serif);letter-spacing:2px;padding:8px 2px;border-radius:20px;color:var(--mut);transition:background .25s,color .25s}
+.tabs{display:flex;gap:4px;margin:12px 14px 0;padding:4px;border-radius:24px;background:var(--cream);box-shadow:0 0 0 1px var(--line),var(--sh)}.tabs button{position:relative;flex:1;text-align:center;font:700 14px/20px var(--serif);letter-spacing:2px;padding:8px 2px;border-radius:20px;color:var(--mut);transition:background .25s,color .25s}
 .cpanel+*{clear:both}#cityTabs button{letter-spacing:0;font-size:14px}
 .tabs .on{color:#fff;background:var(--c)}.tabs .on::before{content:"";position:absolute;left:50%;top:-8px;width:88px;max-width:96%;height:13px;transform:translateX(-50%);background:url("images/art/cap.webp") center/100% 100% no-repeat}
 /* 時間軸：白色雪道，滑過的一段變成當天的顏色 */
-.tl{position:relative;padding:30px 14px 4px}.tl::before{content:"";position:absolute;left:62px;top:18px;bottom:4px;width:4px;border-radius:2px;background:#fff;box-shadow:0 0 0 .8px #dccbbd,0 1px 2px rgba(120,80,60,.1)}
-.tl-trail{position:absolute;left:63px;top:18px;width:2px;height:0;border-radius:2px;background:color-mix(in srgb,var(--c) 75%,#fff);z-index:1;pointer-events:none}
+.tl{position:relative;padding:30px 14px 4px}.tl::before{content:"";position:absolute;left:62.500px;top:18px;bottom:4px;width:3px;border-radius:2px;background:#fff;box-shadow:0 0 0 .8px #dccbbd,0 1px 2px rgba(120,80,60,.1)}
+.tl-trail{position:absolute;left:63.250px;top:18px;width:1.5px;height:0;border-radius:2px;background:color-mix(in srgb,var(--c) 75%,#fff);z-index:1;pointer-events:none}
 .rider{position:absolute;left:43px;top:-18px;width:42px;height:46.7px;z-index:4;background:var(--rd) center/contain no-repeat;pointer-events:none;will-change:transform}
 .slot{position:relative;display:flex;align-items:center;gap:8px;margin:18px 0 2px 30px;z-index:2}.slot span{font:700 11px/16px sans-serif;letter-spacing:1px;color:#fff;padding:3px 12px;border-radius:12px}.slot::after{content:"";flex:1;border-top:1.5px dashed #dfcbbd}
 .slot.am span{background:#b97614}.slot.noon span{background:#c4552f}.slot.pm span{background:#b34a78}.slot.ev span{background:#3a4f82}.tl>.slot:first-of-type{margin-top:8px}
 .it{position:relative;display:flex;margin:13px 0}.t{width:36px;flex:none;text-align:right;font:600 15px CormIt,serif;font-style:normal;color:var(--mut);padding-top:11px;transition:color .25s,transform .25s;transform-origin:right center}
-.node{position:absolute;left:39px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--tm) center/22px no-repeat,radial-gradient(circle,#fff 0 60%,rgba(255,255,255,0) 71%);z-index:2}
-.meal .node{left:45px;top:14px;width:10px;height:10px;background:var(--m);box-shadow:0 0 0 2.5px #fff,0 1px 3px 2.5px rgba(120,80,60,.14)}.node.plane{background:url("images/art/pl.webp") center/22px no-repeat,radial-gradient(circle,#fff 0 60%,rgba(255,255,255,0) 71%)}
-.dot{position:absolute;left:46px;top:15px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.6px solid color-mix(in srgb,var(--c) 60%,#a99a98);z-index:2}
+.node{position:absolute;left:42px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--tm) center/16px no-repeat,radial-gradient(circle,#fff 0 60%,rgba(255,255,255,0) 71%);z-index:2}
+.meal .node{left:46.5px;top:17px;width:7px;height:7px;background:var(--m);box-shadow:0 0 0 1.8px #fff,0 1px 2px 1.8px rgba(120,80,60,.14)}.node.plane{background:url("images/art/pl.webp") center/18px no-repeat,radial-gradient(circle,#fff 0 60%,rgba(255,255,255,0) 71%)}
+.dot{position:absolute;left:46.5px;top:14.5px;width:7px;height:7px;border-radius:50%;background:#fff;border:1.4px solid color-mix(in srgb,var(--c) 60%,#a99a98);z-index:2}
 .tc{position:relative;margin-left:30px;flex:1;min-width:0;border-radius:12px;padding:11px 14px 13px;background:var(--cream);border:1px solid var(--line);box-shadow:var(--sh)}
 .main .tc{border-color:color-mix(in srgb,var(--c) 45%,#fff);background:linear-gradient(105deg,color-mix(in srgb,var(--c) 17%,#fffefb),#fffefb 68%)}.main .tc::after{content:"";position:absolute;right:8px;bottom:7px;width:44px;height:44px;background:var(--tm) center/contain no-repeat;opacity:.18;pointer-events:none}
 .meal .tc{border-color:color-mix(in srgb,var(--m) 32%,#fff);background:color-mix(in srgb,var(--m) 7%,#fffefb)}

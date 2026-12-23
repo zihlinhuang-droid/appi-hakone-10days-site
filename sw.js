@@ -1,5 +1,5 @@
 /* 離線快取：改了 PRECACHE 裡的檔案要把 CACHE 版本號加一 */
-const CACHE = "appihakone10v2-v8";
+const CACHE = "appihakone10v2-v10";
 const PRECACHE = [
  "./",
  "./index.html",
@@ -86,6 +86,12 @@ const PRECACHE = [
  "./images/art/s7.webp",
  "./images/art/s8.webp",
  "./images/art/s9.webp",
+ "./images/art/s_cap1.webp",
+ "./images/art/s_cap2.webp",
+ "./images/art/s_cap3.webp",
+ "./images/art/s_ground.webp",
+ "./images/art/s_trees.webp",
+ "./images/art/s_trees2.webp",
  "./images/art/t1.webp",
  "./images/art/tr.webp",
  "./images/art/v1.webp",
