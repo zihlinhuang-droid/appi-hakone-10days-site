@@ -1,5 +1,5 @@
 /* 離線快取：改了 PRECACHE 裡的檔案要把 CACHE 版本號加一 */
-const CACHE = "appihakone10v2-v22";
+const CACHE = "appihakone10v2-v23";
 const PRECACHE = [
  "./",
  "./index.html",
